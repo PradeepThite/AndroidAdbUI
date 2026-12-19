@@ -1,0 +1,25 @@
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+*.log
+
+# Temp / OS files
+.tmp/
+tmp/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+.env
+.env.*
+
+# Editor folders
+.vscode/
+.idea/
+
+# Local captures / exports
+*.apk
+*.mp4
+*.zip
+bugreport-*.zip

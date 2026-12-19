@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADB Control Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" id="brand-logo"></div>
+        <div class="brand-text">
+          <div class="brand-title">ADB Studio</div>
+          <div class="brand-sub">Device &amp; Storage Control</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="main-nav">
+        <div class="nav-group-label">Monitor &amp; Storage</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" data-icon="layout"></span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="storage">
+          <span class="nav-icon" data-icon="hardDrive"></span>
+          <span>Storage Explorer</span>
+        </button>
+        <button class="nav-item" data-view="files">
+          <span class="nav-icon" data-icon="folder"></span>
+          <span>File Manager</span>
+        </button>
+
+        <div class="nav-group-label">Control &amp; Apps</div>
+        <button class="nav-item" data-view="apps">
+          <span class="nav-icon" data-icon="package"></span>
+          <span>App Manager</span>
+        </button>
+        <button class="nav-item" data-view="screen">
+          <span class="nav-icon" data-icon="smartphone"></span>
+          <span>Screen &amp; Input</span>
+        </button>
+
+        <div class="nav-group-label">Developer Tools</div>
+        <button class="nav-item" data-view="terminal">
+          <span class="nav-icon" data-icon="terminal"></span>
+          <span>ADB Console</span>
+        </button>
+        <button class="nav-item" data-view="logs">
+          <span class="nav-icon" data-icon="scroll"></span>
+          <span>Live Logcat</span>
+        </button>
+        <button class="nav-item" data-view="system">
+          <span class="nav-icon" data-icon="sliders"></span>
+          <span>System &amp; Tools</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="adb-status" id="adb-status-badge">
+          <span class="dot dot-gray"></span>
+          <span id="adb-status-text">Checking ADB...</span>
+        </div>
+        <button class="btn btn-ghost btn-sm full-width" id="btn-wireless-modal">
+          <span data-icon="wifi"></span>
+          <span>Wireless Connect / Pair</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" title="Menu">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="page-heading">
+            <h1 id="page-title">Overview</h1>
+            <p id="page-subtitle">Real-time device telemetry and quick ADB controls</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="device-picker">
+            <span class="device-picker-dot dot-gray" id="device-state-dot"></span>
+            <select id="device-select" aria-label="Select ADB device">
+              <option value="">Scanning devices...</option>
+            </select>
+          </div>
+          <button class="icon-btn" id="btn-refresh-devices" title="Refresh devices">
+            <span data-icon="refresh"></span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="btn-quick-cmd" title="Quick ADB command (Ctrl+K)">
+            <span data-icon="zap"></span>
+            <span>Run Cmd</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="view-container">
+        <div class="empty-state">
+          <div class="spinner"></div>
+          <p>Connecting to ADB Studio backend...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal" id="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="icon-btn" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
